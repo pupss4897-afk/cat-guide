@@ -162,6 +162,23 @@ a{color:inherit;text-decoration:none}
 .foot{margin-top:18px;font-size:11px;color:var(--soft);text-align:center;line-height:1.8}
 .stick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(428px,calc(100% - 32px));z-index:20}
 .stick .btn{padding:13px;font-size:14.5px}
+
+/* 身體圖鑑 */
+.cat.body{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.cat.body i{font-size:30px}.cat.body b{margin-top:0}
+.cat.body.on{border-color:#b76e7c;background:#f8e8eb}
+.bodyp .ic{background:#f8e8eb}
+.bodyp .step i{background:#b76e7c}
+.bps{display:grid;gap:8px}
+.bp{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.bp>span{width:44px;height:44px;border-radius:13px;background:#f8e8eb;display:grid;place-items:center;font-size:23px}
+.bp b{font-size:14.5px}.bp b em{font-style:normal;font-size:11px;font-weight:600;color:#b76e7c;margin-left:6px}
+.bp p{font-size:12.5px;line-height:1.65;margin-top:3px}
+.bp .y{color:#5f7a4e}.bp .n{color:var(--red)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}
+.facts strong{display:block;font-size:22px;color:#b76e7c;font-family:"Noto Serif TC",serif}
+.facts small{display:block;font-size:11.5px;color:var(--soft);line-height:1.5}
 </style>
 </head>
 <body>
@@ -183,6 +200,7 @@ a{color:inherit;text-decoration:none}
     <button class="cat kid" data-p="kid" role="tab"><i>💧</i><b>腎臟保養</b><small>喝水・健檢</small></button>
     <button class="cat ing" data-p="ing" role="tab"><i>🔍</i><b>成分怎麼看</b><small>罐罐 NG 成分</small></button>
     <button class="cat talk" data-p="talk" role="tab"><i>🐾</i><span><b>聽懂貓語</b><small>10 種喵叫聲・12 個身體語言</small></span></button>
+    <button class="cat body" data-p="body" role="tab"><i>🐈</i><span><b>貓咪身體圖鑑</b><small>從耳朵到尾巴・正常長怎樣</small></span></button>
   </div>
 
   <!-- 新手到家 -->
@@ -338,6 +356,43 @@ a{color:inherit;text-decoration:none}
         <div class="tcs"><div class="tc"><img src="img/talk1.jpg" alt="慢慢眨眼" loading="lazy"><div><b><em>1</em>慢慢眨眼</b><small>我信任你 我很放鬆</small><span class="say ">貓界的「我愛你」 ❤</span></div></div><div class="tc"><img src="img/talk2.jpg" alt="不敢直視你" loading="lazy"><div><b><em>2</em>不敢直視你</b><small>心虛模式啟動</small><span class="say ">通常剛做壞事 🤣</span></div></div><div class="tc"><img src="img/talk3.jpg" alt="瞳孔放大 耳朵往後" loading="lazy"><div><b><em>3</em>瞳孔放大 耳朵往後</b><small>我現在很緊張 不要再逼我了</small><span class="say warn2">可能下一秒開扁 ⚠️</span></div></div><div class="tc"><img src="img/talk4.jpg" alt="螃蟹步＋側跳" loading="lazy"><div><b><em>4</em>螃蟹步＋側跳</b><small>快陪我玩！！</small><span class="say ">超經典屁孩模式 🤣</span></div></div><div class="tc"><img src="img/talk5.jpg" alt="用頭狂蹭你" loading="lazy"><div><b><em>5</em>用頭狂蹭你</b><small>你是我的人</small><span class="say ">在留味道＋撒嬌</span></div></div><div class="tc"><img src="img/talk6.jpg" alt="尾巴直直豎起來" loading="lazy"><div><b><em>6</em>尾巴直直豎起來</b><small>今天心情很好！</small><span class="say ">尾巴微抖＝超開心</span></div></div><div class="tc"><img src="img/talk7.jpg" alt="呼嚕呼嚕聲" loading="lazy"><div><b><em>7</em>呼嚕呼嚕聲</b><small>我現在很舒服</small><span class="say warn2">⚠️ 不舒服時也可能呼嚕</span></div></div><div class="tc"><img src="img/talk8.jpg" alt="一直踩奶" loading="lazy"><div><b><em>8</em>一直踩奶</b><small>很安心很幸福</small><span class="say ">多是幼貓時期的安全感延續</span></div></div><div class="tc"><img src="img/talk9.jpg" alt="突然爆衝暴走" loading="lazy"><div><b><em>9</em>突然爆衝暴走</b><small>精力太滿啦！！</small><span class="say ">尤其半夜最常見 🤣</span></div></div><div class="tc"><img src="img/talk10.jpg" alt="把屁股對著你" loading="lazy"><div><b><em>10</em>把屁股對著你</b><small>我超信任你</small><span class="say ">雖然畫面不一定舒服</span></div></div><div class="tc"><img src="img/talk11.jpg" alt="一直跟著你走" loading="lazy"><div><b><em>11</em>一直跟著你走</b><small>牠其實超黏你</small><span class="say ">只是貓咪愛得很低調 🥹</span></div></div><div class="tc"><img src="img/talk12.jpg" alt="突然咬你一下" loading="lazy"><div><b><em>12</em>突然咬你一下</b><small>有時候不是討厭你</small><span class="say warn2">可能是玩過頭、太嗨、摸太久</span></div></div></div>
         <p class="note">每隻貓個性不同 ~ 理解牠的行為 就是最好的愛與陪伴 ❤</p>
         <a class="poster" href="img/poster-talk.jpg" target="_blank" rel="noopener">🖼️ 看整張海報（可以存起來）</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- 身體圖鑑 -->
+  <section class="panel bodyp" id="p-body">
+    <p class="pt">點一下主題就會展開 👇</p>
+    <details class="topic">
+      <summary><span class="ic">🐈</span><span><b>從頭到尾 認識貓咪身體</b><small>10 個部位 正常長怎樣・什麼要留意</small></span><span class="ar">›</span></summary>
+      <div class="body">
+        <p class="lead">✓ 綠色＝正常　！紅色＝要多看一眼</p>
+        <div class="bps"><div class="bp"><span>👂</span><div><b>耳朵<em>雷達</em></b><p class="y">✓ 乾淨、淡粉色 少量淺色耳垢</p><p class="n">！黑褐色耳垢、一直抓耳朵、甩頭、有異味</p></div></div><div class="bp"><span>👁️</span><div><b>眼睛<em>夜視鏡</em></b><p class="y">✓ 明亮有神 兩邊瞳孔一樣大</p><p class="n">！一直流淚、眼屎變黃綠、瞇眼睜不開</p></div></div><div class="bp"><span>👃</span><div><b>鼻子<em>嗅覺高手</em></b><p class="y">✓ 摸起來微濕或乾乾的 都可能正常</p><p class="n">！流鼻水、鼻涕變色、一直打噴嚏</p></div></div><div class="bp"><span>😺</span><div><b>嘴巴牙齒<em></em></b><p class="y">✓ 牙齦粉粉的 沒有明顯口臭</p><p class="n">！口臭變重、牙齦紅腫、流口水、只用一邊咬</p></div></div><div class="bp"><span>〰️</span><div><b>鬍鬚<em>測量尺</em></b><p class="y">✓ 又直又有彈性 掉幾根是正常換毛</p><p class="n">！千萬不要剪！牠靠鬍鬚判斷空間</p></div></div><div class="bp"><span>🧥</span><div><b>毛髮皮膚<em></em></b><p class="y">✓ 毛有光澤、摸起來順</p><p class="n">！一直舔同一個地方、掉毛一塊一塊、皮屑紅點</p></div></div><div class="bp"><span>🐾</span><div><b>肉球指甲<em></em></b><p class="y">✓ 肉球軟軟Q Q 指甲大約 2～3 週修一次</p><p class="n">！指甲太長卡進肉球、走路一跛一跛</p></div></div><div class="bp"><span>🫃</span><div><b>肚子<em></em></b><p class="y">✓ 摸起來軟軟的</p><p class="n">！肚子脹硬、一碰就叫或躲開</p></div></div><div class="bp"><span>🐈</span><div><b>尾巴<em>情緒天線</em></b><p class="y">✓ 豎直＝開心打招呼</p><p class="n">！一直大力甩＝不耐煩 先別摸</p></div></div><div class="bp"><span>⚖️</span><div><b>體態<em></em></b><p class="y">✓ 從上面看有腰身 摸得到肋骨但看不到</p><p class="n">！看不到腰、摸不到肋骨 或突然變瘦</p></div></div></div>
+        <div class="warn"><span>!</span><div><b>同一個狀況持續 1～2 天沒改善</b><small>或是加上不吃、沒精神 ~ 請帶去給獸醫看</small></div></div>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="ic">✋</span><span><b>每週 1 分鐘 從頭摸到尾</b><small>邊摸邊檢查 主子還以為你在撒嬌</small></span><span class="ar">›</span></summary>
+      <div class="body">
+        <div class="step"><i>1</i><div><b>摸摸頭 看耳朵眼睛</b><small>耳朵乾淨嗎？眼睛有沒有分泌物</small></div></div>
+        <div class="step"><i>2</i><div><b>摸下巴 偷看牙齒</b><small>輕輕掀開嘴角 牙齦是不是粉粉的</small></div></div>
+        <div class="step"><i>3</i><div><b>順著背摸到尾巴</b><small>毛順不順、有沒有結塊或小紅點</small></div></div>
+        <div class="step"><i>4</i><div><b>摸摸肋骨和肚子</b><small>胖瘦有沒有變 肚子是不是軟的</small></div></div>
+        <div class="step"><i>5</i><div><b>握握小手 看肉球指甲</b><small>指甲太長就該修了</small></div></div>
+        <p class="note">牠不想給摸就先停 ~ 下次用零食慢慢來 🐾<br>每週記一次 有變化最容易發現</p>
+      </div>
+    </details>
+    <details class="topic">
+      <summary><span class="ic">🤓</span><span><b>貓咪身體冷知識</b><small>講給朋友聽 超有梗</small></span><span class="ar">›</span></summary>
+      <div class="body">
+        <div class="facts">
+          <div><strong>約 230 塊</strong><small>骨頭數量<br>比人還多（人是 206 塊）</small></div>
+          <div><strong>180°</strong><small>耳朵可以轉的角度<br>不用回頭就聽到你</small></div>
+          <div><strong>約 24 根</strong><small>臉頰兩邊的鬍鬚<br>大約跟身體一樣寬</small></div>
+          <div><strong>只有肉球</strong><small>會流汗的地方<br>緊張時會留下濕腳印</small></div>
+          <div><strong>12～16 小時</strong><small>一天睡覺的時間<br>睡是牠的正事</small></div>
+          <div><strong>獨一無二</strong><small>鼻紋就像指紋<br>每隻貓都不一樣</small></div>
+        </div>
       </div>
     </details>
   </section>
